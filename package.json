@@ -1,0 +1,23 @@
+{
+  "name": "complete-javascript",
+  "version": "2.0.0",
+  "private": true,
+  "description": "JavaScript from first programs to modern ES2026: topic-wise lessons, tested examples and portfolio projects.",
+  "license": "MIT",
+  "author": "Abhishek Singh",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"**/*.test.js\"",
+    "test:projects": "node --test \"projects/**/*.test.js\"",
+    "lint": "eslint .",
+    "serve": "node projects/notes-api/server.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  }
+}
