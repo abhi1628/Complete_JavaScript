@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Expense tracker</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="src/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Expense tracker</h1>
+      <p class="hint">Data stays in this browser (localStorage). Nothing is sent anywhere.</p>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">Add an expense</h2>
+        <form id="expense-form" novalidate>
+          <label>Description <input name="description" autocomplete="off" placeholder="Groceries" /><span class="error"></span></label>
+          <label>Amount (₹) <input name="amount" type="number" step="0.01" min="0" inputmode="decimal" placeholder="250" /><span class="error"></span></label>
+          <label>Category <select name="category"></select><span class="error"></span></label>
+          <label>Date <input name="date" type="date" /><span class="error"></span></label>
+          <button type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="panel summary" aria-labelledby="month-title">
+        <div class="summary-head">
+          <div>
+            <h2 id="month-title"></h2>
+            <p class="big" id="spent"></p>
+            <p class="hint" id="count"></p>
+          </div>
+          <div class="controls">
+            <label>Month <input type="month" id="month" /></label>
+            <label>Monthly budget (₹) <input type="number" id="budget" min="0" step="100" placeholder="none" /></label>
+          </div>
+        </div>
+        <div id="budget-meter" hidden><div class="track"><div class="fill"></div></div><p class="label"></p></div>
+        <ul id="categories" class="categories"></ul>
+        <canvas id="chart" aria-label="Spending over the last six months" role="img"></canvas>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">Expenses</h2>
+          <input type="search" id="search" placeholder="Search" aria-label="Search descriptions" />
+          <select id="filter-category" aria-label="Filter by category"></select>
+        </div>
+        <ul id="expenses" class="expenses"></ul>
+        <div class="tools">
+          <button type="button" id="export">Export CSV</button>
+          <label class="file">Import CSV <input type="file" id="import" accept=".csv,text/csv" /></label>
+          <button type="button" id="sample">Add sample data</button>
+          <span id="import-status" class="hint"></span>
+        </div>
+      </section>
+    </main>
+
+    <template id="expense-row">
+      <li>
+        <div><span class="desc"></span><span class="meta"></span></div>
+        <span class="amount"></span>
+        <button type="button" class="delete">Delete</button>
+      </li>
+    </template>
+  </body>
+</html>
