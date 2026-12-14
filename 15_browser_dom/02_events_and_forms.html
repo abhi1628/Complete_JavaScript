@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Events and forms</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="02_events_and_forms.js"></script>
+  </head>
+  <body>
+    <main>
+      <p><a href="index.html">All lessons</a></p>
+      <h1>Events and forms</h1>
+      <form id="signup" novalidate>
+        <p><label>Name <input name="name" required minlength="2" /></label></p>
+        <p><label>Email <input name="email" type="email" required /></label></p>
+        <p><label>Age <input name="age" type="number" min="13" /></label></p>
+        <button>Sign up</button>
+      </form>
+      <p id="errors" class="error"></p>
+      <h2>Event delegation</h2>
+      <div id="buttons">
+        <button data-color="tomato">Tomato</button>
+        <button data-color="seagreen">Sea green</button>
+        <button data-color="royalblue">Royal blue</button>
+      </div>
+      <p id="swatch" class="card">Click a colour</p>
+    </main>
+  </body>
+</html>

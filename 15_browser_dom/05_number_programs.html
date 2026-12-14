@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Number programs</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="05_number_programs.js"></script>
+  </head>
+  <body>
+    <main>
+      <p><a href="index.html">All lessons</a></p>
+      <h1>Number programs</h1>
+      <p>The original repository read input with <code>prompt()</code>. Here the same programs run from a form, using the functions in <code>05_number_programs/</code>.</p>
+      <form id="calc">
+        <input id="n" type="number" value="153" />
+        <select id="program">
+          <option value="armstrong">Armstrong number</option>
+          <option value="prime">Prime</option>
+          <option value="factors">Factors</option>
+          <option value="fibonacci">Fibonacci terms</option>
+          <option value="factorial">Factorial</option>
+          <option value="digits">Digit sum and reverse</option>
+        </select>
+        <button>Run</button>
+      </form>
+      <output id="result" class="card"></output>
+    </main>
+  </body>
+</html>
